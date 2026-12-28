@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Simple Store</h1>
+    <a href="#cart">Cart (<span id="cart-count">2</span>)</a>
+  </header>
+
+  <!-- Filtering and sorting -->
+  <form class="filters" id="filters">
+    <input type="search" name="search" placeholder="Search products..." aria-label="Search">
+
+    <select name="category" aria-label="Category">
+      <option value="">All categories</option>
+      <option value="electronics">Electronics</option>
+      <option value="fashion">Fashion</option>
+      <option value="home">Home</option>
+    </select>
+
+    <input type="number" name="minPrice" placeholder="Min price" min="0" aria-label="Min price">
+    <input type="number" name="maxPrice" placeholder="Max price" min="0" aria-label="Max price">
+
+    <select name="sort" aria-label="Sort by">
+      <option value="">Sort by</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+      <option value="rating-desc">Rating: high to low</option>
+      <option value="name-asc">Name: A to Z</option>
+    </select>
+
+    <button type="submit" class="btn primary">Apply</button>
+    <button type="reset" class="btn">Reset</button>
+  </form>
+
+  <div class="layout">
+    <main>
+      <!-- Products -->
+      <section class="products" id="products"></section>
+
+      <!-- Pagination -->
+      <nav class="pagination" aria-label="Pagination">
+        <button class="btn" disabled>Previous</button>
+        <button class="btn primary" aria-current="page">1</button>
+        <button class="btn">2</button>
+        <button class="btn">3</button>
+        <button class="btn">Next</button>
+      </nav>
+    </main>
+
+    <!-- Shopping cart -->
+    <aside class="cart" id="cart">
+      <h2>Shopping Cart</h2>
+      <ul id="cart-items">
+        <li>
+          <span>Wireless Headphones × 2</span>
+          <span>$119.98</span>
+        </li>
+      </ul>
+      <p class="total"><span>Total quantity</span> <span id="total-quantity">2</span></p>
+      <p class="total"><span>Total price</span> <span id="total-price">$119.98</span></p>
+    </aside>
+  </div>
+
+  <!-- Product details popups (work without JavaScript) -->
+  <div class="details" id="details-1" popover>
+    <h2>Wireless Headphones</h2>
+    <p>Electronics · ★ 4.5 · $59.99</p>
+    <p>Bluetooth headphones with clear sound, a built-in microphone and a foldable design.</p>
+    <button class="btn" popovertarget="details-1" popovertargetaction="hide">Close</button>
+  </div>
+
+  <div class="details" id="details-2" popover>
+    <h2>Smart Watch</h2>
+    <p>Electronics · ★ 4.2 · $89.00</p>
+    <p>Tracks your steps and heart rate, and shows phone notifications.</p>
+    <button class="btn" popovertarget="details-2" popovertargetaction="hide">Close</button>
+  </div>
+
+  <div class="details" id="details-3" popover>
+    <h2>Running Shoes</h2>
+    <p>Fashion · ★ 4.7 · $45.50</p>
+    <p>Light and comfortable shoes with a breathable top and a soft sole.</p>
+    <button class="btn" popovertarget="details-3" popovertargetaction="hide">Close</button>
+  </div>
+
+  <div class="details" id="details-4" popover>
+    <h2>Backpack</h2>
+    <p>Fashion · ★ 4.0 · $30.00</p>
+    <p>Water-resistant bag with a laptop pocket and two side pockets.</p>
+    <button class="btn" popovertarget="details-4" popovertargetaction="hide">Close</button>
+  </div>
+
+  <div class="details" id="details-5" popover>
+    <h2>Coffee Maker</h2>
+    <p>Home · ★ 4.3 · $75.00</p>
+    <p>Makes up to six cups of coffee and keeps them warm.</p>
+    <button class="btn" popovertarget="details-5" popovertargetaction="hide">Close</button>
+  </div>
+
+  <div class="details" id="details-6" popover>
+    <h2>Desk Lamp</h2>
+    <p>Home · ★ 4.1 · $22.99</p>
+    <p>LED lamp with adjustable brightness and a flexible neck.</p>
+    <button class="btn" popovertarget="details-6" popovertargetaction="hide">Close</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
