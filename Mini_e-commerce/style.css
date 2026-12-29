@@ -188,6 +188,21 @@ body {
   font-weight: bold;
 }
 
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cart-btn {
+  padding: 2px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
 /* Details popup */
 .details {
   width: min(90%, 360px);
